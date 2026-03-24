@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 25% 8%;
+    --foreground: 210 40% 92%;
+
+    --card: 228 30% 12%;
+    --card-foreground: 210 40% 92%;
+
+    --popover: 228 30% 12%;
+    --popover-foreground: 210 40% 92%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 228 25% 8%;
+
+    --secondary: 260 60% 50%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 228 20% 18%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 260 60% 50%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 50% 25%;
+    --input: 217 50% 20%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 228 30% 10%;
+    --sidebar-foreground: 210 40% 92%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 20% 18%;
+    --sidebar-accent-foreground: 210 40% 92%;
+    --sidebar-border: 217 50% 25%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Custom tokens */
+    --glow-primary: 217 91% 60%;
+    --glow-secondary: 260 60% 50%;
+    --xp-bar: 142 71% 45%;
+    --strength: 0 72% 51%;
+    --intelligence: 217 91% 60%;
+    --vitality: 142 71% 45%;
+    --discipline: 45 93% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 15px hsl(217 91% 60% / 0.3), 0 0 30px hsl(217 91% 60% / 0.1), inset 0 0 15px hsl(217 91% 60% / 0.05);
+}
+
+.glow-purple {
+  box-shadow: 0 0 15px hsl(260 60% 50% / 0.3), 0 0 30px hsl(260 60% 50% / 0.1), inset 0 0 15px hsl(260 60% 50% / 0.05);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 10px hsl(217 91% 60% / 0.5), 0 0 20px hsl(217 91% 60% / 0.3);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px hsl(260 60% 50% / 0.5), 0 0 20px hsl(260 60% 50% / 0.3);
+}
+
+/* Animated stat bar fill */
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+
+.animate-bar-fill {
+  animation: bar-fill 1s ease-out forwards;
+}
+
+/* System alert animation */
+@keyframes system-alert {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-system-alert {
+  animation: system-alert 0.5s ease-out forwards;
+}
+
+/* Panel border glow */
+.panel-border {
+  border: 1px solid hsl(217 91% 60% / 0.3);
+  background: linear-gradient(135deg, hsl(228 30% 12% / 0.9), hsl(228 25% 8% / 0.95));
+}
